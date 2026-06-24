@@ -48,29 +48,3 @@ python3 -m http.server 8000
 # 然后在浏览器访问
 # http://localhost:8000/
 ```
-
-## 技术特点
-
-- **单文件应用**：所有 HTML、CSS、JavaScript 都在一个文件中
-- **纯前端实现**：无需后端，数据不上传，保护隐私
-- **响应式设计**：支持桌面端和移动端访问
-- **图表可视化**：使用 Chart.js 绘制统计图表
-
-## 项目结构
-
-```
-.
-├── index.html              # 主页面（包含所有代码）
-└── README.md               # 项目说明文档
-```
-
-## 浏览器兼容
-
-支持所有现代浏览器：
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-
-## 许可证
-
-MIT License
