@@ -381,7 +381,12 @@
                             <span class="hint">(个人部分)</span>
                         </label>
                         <div class="input-wrapper">
-                            <input type="number" id="socialRate" placeholder="社保比例" min="0" max="100" step="0.1" value="8" required>
+                            <input type="number" id="socialRate" placeholder="社保比例" min="0" max="100" step="0.1" value="10.3" required title="个人社保缴费构成：
+1.养老保险：8%
+2.医疗保险：2%
+3.失业保险：0.3%
+4.工伤保险：个人不缴费
+5.生育保险：个人不缴费">
                             <span class="suffix">%</span>
                         </div>
                     </div>
@@ -403,7 +408,7 @@
                             <span class="hint">(选填，默认同月薪)</span>
                         </label>
                         <div class="input-wrapper">
-                            <input type="number" id="base" placeholder="默认同月薪" min="0" step="100">
+                            <input type="number" id="base" placeholder="默认同月薪" min="0" step="100" title="示例：2025年武汉市上限22488元">
                             <span class="suffix">¥</span>
                         </div>
                     </div>
@@ -411,10 +416,17 @@
                     <div class="form-group">
                         <label for="deduction">
                             专项附加扣除
-                            <span class="hint">(每月)</span>
+                            <span class="hint">(每月，可享受7项扣除)</span>
                         </label>
                         <div class="input-wrapper">
-                            <input type="number" id="deduction" placeholder="子女教育、住房贷款等" min="0" step="100" value="0" required>
+                            <input type="number" id="deduction" placeholder="输入您的专项附加扣除总额" min="0" step="100" value="0" required title="扣除项目：
+1.幼儿照护：2000元/月
+2.子女教育：2000元/月
+3.赡养老人：3000元/月(独生) / 1500元/月(非独)
+4.住房租金：1100元/月
+5.住房贷款利息：1000元/月
+6.继续教育：400元/月
+7.大病医疗：据实扣除">
                             <span class="suffix">¥</span>
                         </div>
                     </div>
