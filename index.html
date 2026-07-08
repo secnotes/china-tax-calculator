@@ -709,6 +709,9 @@
 
             // 生成图表
             const months = Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
+            // 4 层工资构成：社保 + 公积金 + 个税 + 到手工资 = 税前工资
+            const socialData = Array(12).fill(socialSecurity);
+            const fundData = Array(12).fill(housingFund);
             const taxData = monthlyTaxBreakdown.map(m => m.monthlyTax);
             const netSalaryData = monthlyTaxBreakdown.map(m => salary - socialSecurity - housingFund - m.monthlyTax);
 
@@ -735,18 +738,29 @@
                     labels: months,
                     datasets: [
                         {
+                            label: '社保',
+                            data: socialData,
+                            backgroundColor: 'rgba(100, 116, 139, 0.85)',
+                            borderWidth: 0
+                        },
+                        {
+                            label: '公积金',
+                            data: fundData,
+                            backgroundColor: 'rgba(245, 158, 11, 0.85)',
+                            borderWidth: 0
+                        },
+                        {
                             label: '个税',
                             data: taxData,
-                            backgroundColor: 'rgba(220, 38, 38, 0.75)',
-                            borderColor: 'rgba(220, 38, 38, 1)',
-                            borderWidth: 1
+                            backgroundColor: 'rgba(239, 68, 68, 0.85)',
+                            borderWidth: 0
                         },
                         {
                             label: '到手工资',
                             data: netSalaryData,
-                            backgroundColor: 'rgba(16, 185, 129, 0.75)',
-                            borderColor: 'rgba(16, 185, 129, 1)',
-                            borderWidth: 1
+                            backgroundColor: 'rgba(16, 185, 129, 0.9)',
+                            borderWidth: 0,
+                            borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 }
                         }
                     ]
                 },
@@ -805,7 +819,7 @@
                             },
                             ticks: {
                                 callback: function(value) {
-                                    return formatMoney(value);
+                                    return Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 0 });
                                 }
                             }
                         }
