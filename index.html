@@ -14,68 +14,76 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f1f5f9;
+            color: #1e293b;
             min-height: 100vh;
-            padding: 20px;
+            padding: 28px 20px;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
-            color: white;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
 
         header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
         }
 
         header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        .main-content {
-            display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 20px;
-            align-items: start;
+            color: #64748b;
+            font-size: 1rem;
         }
 
         .card {
-            background: white;
-            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
             padding: 24px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
-        .input-card h2 {
-            color: #333;
+        /* 顶部输入栏 */
+        .input-bar {
             margin-bottom: 20px;
-            font-size: 1.3rem;
+        }
+
+        .input-bar h2 {
+            color: #0f172a;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        #taxForm {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
         }
 
         .form-group label {
-            display: block;
             margin-bottom: 8px;
-            color: #555;
+            color: #475569;
             font-weight: 500;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .form-group label .hint {
             font-weight: normal;
-            color: #888;
-            font-size: 0.85rem;
+            color: #94a3b8;
+            font-size: 0.8rem;
             margin-left: 4px;
         }
 
@@ -87,12 +95,14 @@
 
         .form-group input {
             width: 100%;
-            padding: 12px 16px;
-            padding-right: 40px;
-            border: 2px solid #e0e0e0;
+            padding: 10px 14px;
+            padding-right: 36px;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 0.95rem;
+            color: #1e293b;
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
             /* 隐藏数字输入框的上下箭头 */
             -moz-appearance: textfield;
         }
@@ -105,72 +115,141 @@
 
         .form-group input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         .suffix {
             position: absolute;
-            right: 16px;
-            color: #888;
+            right: 14px;
+            color: #94a3b8;
             font-weight: 500;
+            font-size: 0.9rem;
         }
 
+        /* 结果区 */
         .results-card h2 {
-            color: #333;
+            color: #0f172a;
             margin-bottom: 20px;
-            font-size: 1.3rem;
+            font-size: 1.05rem;
+            font-weight: 600;
         }
 
         .summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
             margin-bottom: 24px;
         }
 
         .summary-item {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 16px;
-            border-radius: 12px;
-            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            transition: transform 0.15s, box-shadow 0.15s;
         }
 
-        .summary-item.primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .summary-item.success {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            color: white;
-        }
-
-        .summary-item.warning {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-        }
-
-        .summary-item.info {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
+        .summary-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         }
 
         .summary-item .label {
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-            opacity: 0.9;
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 标签前的小彩色圆点（替代原先左边缘的粗线） */
+        .summary-item .label::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+            flex-shrink: 0;
         }
 
         .summary-item .value {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
+            color: #0f172a;
         }
 
         .summary-item .unit {
-            font-size: 0.9rem;
-            font-weight: normal;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #64748b;
             margin-left: 2px;
+        }
+
+        .summary-item.primary {
+            background: #eff6ff;
+            border-color: #dbeafe;
+        }
+
+        .summary-item.primary .label::before {
+            background: #2563eb;
+        }
+
+        .summary-item.primary .value {
+            color: #1d4ed8;
+        }
+
+        .summary-item.success {
+            background: #ecfdf5;
+            border-color: #d1fae5;
+        }
+
+        .summary-item.success .label::before {
+            background: #10b981;
+        }
+
+        .summary-item.success .value {
+            color: #047857;
+        }
+
+        .summary-item.warning {
+            background: #fef2f2;
+            border-color: #fee2e2;
+        }
+
+        .summary-item.warning .label::before {
+            background: #ef4444;
+        }
+
+        .summary-item.warning .value {
+            color: #b91c1c;
+        }
+
+        .summary-item.info {
+            background: #ecfeff;
+            border-color: #cffafe;
+        }
+
+        .summary-item.info .label::before {
+            background: #06b6d4;
+        }
+
+        .summary-item.info .value {
+            color: #0e7490;
+        }
+
+        .summary-item.amber {
+            background: #fffbeb;
+            border-color: #fef3c7;
+        }
+
+        .summary-item.amber .label::before {
+            background: #f59e0b;
+        }
+
+        .summary-item.amber .value {
+            color: #b45309;
         }
 
         table {
@@ -181,18 +260,19 @@
 
         table th,
         table td {
-            padding: 12px;
+            padding: 11px 12px;
             text-align: right;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid #f1f5f9;
         }
 
         table th {
-            background: #f5f7fa;
-            color: #333;
+            background: #f8fafc;
+            color: #475569;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             position: sticky;
             top: 0;
+            border-bottom: 2px solid #e2e8f0;
         }
 
         table th:first-child,
@@ -201,7 +281,7 @@
         }
 
         table tbody tr:hover {
-            background: #f8f9fa;
+            background: #f8fafc;
         }
 
         table tbody tr:last-child td {
@@ -209,34 +289,46 @@
         }
 
         .positive {
-            color: #11998e;
+            color: #059669;
         }
 
         .negative {
-            color: #f5576c;
+            color: #dc2626;
         }
 
         .highlight {
             font-weight: 600;
         }
 
-        @media (max-width: 900px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-
-            header h1 {
-                font-size: 1.8rem;
-            }
-
-            .summary-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .table-container {
+            max-height: 500px;
+            overflow: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
         }
 
+        .chart-container {
+            height: 350px;
+            position: relative;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        /* 响应式 */
         @media (max-width: 600px) {
             body {
-                padding: 10px;
+                padding: 16px 12px;
                 overflow-x: hidden;
             }
 
@@ -246,12 +338,15 @@
             }
 
             .card {
-                padding: 16px;
-                overflow: hidden;
+                padding: 18px 16px;
             }
 
-            .summary-grid {
-                grid-template-columns: 1fr;
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            #taxForm {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             table {
@@ -260,19 +355,9 @@
 
             table th,
             table td {
-                padding: 8px 4px;
+                padding: 8px 6px;
             }
-        }
 
-        .table-container {
-            max-height: 500px;
-            overflow: auto;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-        }
-
-        /* 移动端表格水平滚动 */
-        @media (max-width: 600px) {
             .table-container {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
@@ -293,40 +378,26 @@
             }
         }
 
-        .chart-container {
-            height: 350px;
-            position: relative;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: #888;
-        }
-
-        .empty-state svg {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 16px;
-            opacity: 0.5;
-        }
-
+        /* 页脚 */
         .footer {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 32px;
             padding: 20px;
-            color: rgba(255, 255, 255, 0.7);
+            color: #94a3b8;
             font-size: 0.85rem;
         }
 
         .footer a {
-            color: rgba(255, 255, 255, 0.9);
+            color: #64748b;
             text-decoration: none;
-            transition: opacity 0.3s;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .footer a:hover {
-            opacity: 0.8;
+            color: #2563eb;
             text-decoration: underline;
         }
 
@@ -337,12 +408,6 @@
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
-        }
-
-        .footer a {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
         }
 
         .footer .github-icon {
@@ -359,67 +424,66 @@
             <p>基于中国个人所得税累计预扣预缴法，准确计算月度个税和年度收入汇总</p>
         </header>
 
-        <div class="main-content">
-            <!-- 输入表单 -->
-            <div class="card input-card">
-                <h2>📝 输入信息</h2>
-                <form id="taxForm">
-                    <div class="form-group">
-                        <label for="salary">
-                            税前月薪
-                            <span class="hint">(必填)</span>
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="number" id="salary" placeholder="请输入税前月薪" min="0" step="100" required>
-                            <span class="suffix">¥</span>
-                        </div>
+        <!-- 顶部输入栏 -->
+        <div class="card input-bar">
+            <h2>📝 输入信息</h2>
+            <form id="taxForm" novalidate>
+                <div class="form-group">
+                    <label for="salary">
+                        税前月薪
+                        <span class="hint">(必填)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="salary" placeholder="请输入税前月薪" min="0" step="100" required>
+                        <span class="suffix">¥</span>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="socialRate">
-                            社保比例
-                            <span class="hint">(个人部分)</span>
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="number" id="socialRate" placeholder="社保比例" min="0" max="100" step="0.1" value="10.3" required title="个人社保缴费构成：
+                <div class="form-group">
+                    <label for="socialRate">
+                        社保比例
+                        <span class="hint">(个人)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="socialRate" placeholder="社保比例" min="0" max="100" step="0.1" value="10.3" required title="个人社保缴费构成：
 1.养老保险：8%
 2.医疗保险：2%
 3.失业保险：0.3%
 4.工伤保险：个人不缴费
 5.生育保险：个人不缴费">
-                            <span class="suffix">%</span>
-                        </div>
+                        <span class="suffix">%</span>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="fundRate">
-                            公积金比例
-                            <span class="hint">(个人部分)</span>
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="number" id="fundRate" placeholder="公积金比例" min="0" max="100" step="0.1" value="12" required>
-                            <span class="suffix">%</span>
-                        </div>
+                <div class="form-group">
+                    <label for="fundRate">
+                        公积金比例
+                        <span class="hint">(个人)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="fundRate" placeholder="公积金比例" min="0" max="100" step="0.1" value="12" required>
+                        <span class="suffix">%</span>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="base">
-                            缴费基数
-                            <span class="hint">(选填，默认同月薪)</span>
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="number" id="base" placeholder="默认同月薪" min="0" step="100" title="示例：2025年武汉市上限22488元">
-                            <span class="suffix">¥</span>
-                        </div>
+                <div class="form-group">
+                    <label for="base">
+                        缴费基数
+                        <span class="hint">(选填)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="base" placeholder="默认同月薪" min="0" step="100" title="示例：2025年武汉市上限22488元">
+                        <span class="suffix">¥</span>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="deduction">
-                            专项附加扣除
-                            <span class="hint">(每月，可享受7项扣除)</span>
-                        </label>
-                        <div class="input-wrapper">
-                            <input type="number" id="deduction" placeholder="输入您的专项附加扣除总额" min="0" step="100" value="0" required title="扣除项目：
+                <div class="form-group">
+                    <label for="deduction">
+                        专项附加扣除
+                        <span class="hint">(每月)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="number" id="deduction" placeholder="专项附加扣除总额" min="0" step="100" value="0" required title="扣除项目：
 1.幼儿照护：2000元/月
 2.子女教育：2000元/月
 3.赡养老人：3000元/月(独生) / 1500元/月(非独)
@@ -427,23 +491,22 @@
 5.住房贷款利息：1000元/月
 6.继续教育：400元/月
 7.大病医疗：据实扣除">
-                            <span class="suffix">¥</span>
-                        </div>
+                        <span class="suffix">¥</span>
                     </div>
-                </form>
-            </div>
+                </div>
+            </form>
+        </div>
 
-            <!-- 结果展示 -->
-            <div class="card results-card">
-                <h2>📊 计算结果</h2>
+        <!-- 结果展示 -->
+        <div class="card results-card">
+            <h2>📊 计算结果</h2>
 
-                <div id="results">
-                    <div class="empty-state">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                        <p>请填写左侧信息，计算结果将自动显示</p>
-                    </div>
+            <div id="results">
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    <p>请填写上方信息，计算结果将自动显示</p>
                 </div>
             </div>
         </div>
@@ -504,6 +567,9 @@
             return amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         }
 
+        // 保存图表实例，避免重复创建导致内存泄漏
+        let taxChart = null;
+
         // 主计算函数
         function calculate() {
             const salary = parseFloat(document.getElementById('salary').value) || 0;
@@ -519,7 +585,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                         </svg>
-                        <p>请填写左侧信息，计算结果将自动显示</p>
+                        <p>请填写上方信息，计算结果将自动显示</p>
                     </div>
                 `;
                 return;
@@ -579,7 +645,7 @@
                         <div class="label">有效税率</div>
                         <div class="value">${effectiveRate.toFixed(2)}<span class="unit">%</span></div>
                     </div>
-                    <div class="summary-item" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div class="summary-item amber">
                         <div class="label">税率跨挡余额</div>
                         <div class="value">${taxBracketBalance > 0 ? formatMoney(taxBracketBalance) : '已达最高档'}<span class="unit">${taxBracketBalance > 0 ? '元' : ''}</span></div>
                     </div>
@@ -593,7 +659,7 @@
                     </div>
                 </div>
 
-                <h3 style="color: #333; margin: 20px 0 15px; font-size: 1.1rem;">📅 月度明细</h3>
+                <h3 style="color: #0f172a; margin: 20px 0 15px; font-size: 1.05rem;">📅 月度明细</h3>
                 <div class="table-container">
                     <table>
                         <thead>
@@ -633,7 +699,7 @@
                     </table>
                 </div>
 
-                <h3 style="color: #333; margin: 30px 0 15px; font-size: 1.1rem;">📈 月度统计图</h3>
+                <h3 style="color: #0f172a; margin: 30px 0 15px; font-size: 1.05rem;">📈 月度统计图</h3>
                 <div class="chart-container">
                     <canvas id="monthlyChart"></canvas>
                 </div>
@@ -658,7 +724,12 @@
 
             const taxRateLabels = monthlyTaxBreakdown.map(m => getTaxBracketLabel(m.cumulativeIncome));
 
-            new Chart(document.getElementById('monthlyChart'), {
+            // 销毁旧图表实例，避免内存泄漏（input 事件每次触发都会重建图表）
+            if (taxChart) {
+                taxChart.destroy();
+            }
+
+            taxChart = new Chart(document.getElementById('monthlyChart'), {
                 type: 'bar',
                 data: {
                     labels: months,
@@ -666,15 +737,15 @@
                         {
                             label: '个税',
                             data: taxData,
-                            backgroundColor: 'rgba(245, 87, 108, 0.8)',
-                            borderColor: 'rgba(245, 87, 108, 1)',
+                            backgroundColor: 'rgba(220, 38, 38, 0.75)',
+                            borderColor: 'rgba(220, 38, 38, 1)',
                             borderWidth: 1
                         },
                         {
                             label: '到手工资',
                             data: netSalaryData,
-                            backgroundColor: 'rgba(17, 153, 142, 0.8)',
-                            borderColor: 'rgba(17, 153, 142, 1)',
+                            backgroundColor: 'rgba(16, 185, 129, 0.75)',
+                            borderColor: 'rgba(16, 185, 129, 1)',
                             borderWidth: 1
                         }
                     ]
@@ -720,7 +791,10 @@
                     },
                     scales: {
                         x: {
-                            stacked: true
+                            stacked: true,
+                            grid: {
+                                display: false
+                            }
                         },
                         y: {
                             stacked: true,
@@ -739,6 +813,11 @@
                 }
             });
         }
+
+        // 阻止表单默认提交：避免按回车刷新页面，也避免触发浏览器原生（英文）校验气泡
+        document.getElementById('taxForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+        });
 
         // 绑定实时计算事件
         const inputs = document.querySelectorAll('#taxForm input');
