@@ -605,11 +605,11 @@
 
                 <div class="form-group">
                     <label for="base">
-                        缴费基数
+                        缴费上限
                         <span class="hint">(选填)</span>
                     </label>
                     <div class="input-wrapper">
-                        <input type="number" id="base" placeholder="默认同月薪" min="0" step="100" title="示例：2025年武汉市上限22488元">
+                        <input type="number" id="base" placeholder="留空=按月薪" min="0" step="100" title="社保/公积金缴费基数上限。留空或超过月薪时按月薪计算。示例：2025年武汉市上限22488元">
                         <span class="suffix">¥</span>
                     </div>
                 </div>
@@ -933,9 +933,11 @@
                 return;
             }
 
-            // 缴费基数默认同月薪
+            // 缴费基数默认同月薪；填写了上限时，取上限与月薪的较小值（高收入封顶）
             if (isNaN(base) || base <= 0) {
                 base = salary;
+            } else {
+                base = Math.min(base, salary);
             }
 
             // 计算各项扣缴
